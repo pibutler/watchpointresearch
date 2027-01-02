@@ -176,6 +176,7 @@
     </head>
 
     <body class="staticrypt-body">
+        <div id="wp-home"><style>#wp-home{background:#111215;margin:0;padding:0;text-align:left;position:relative;z-index:1}#wp-home a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;font:600 15px/1 Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}#wp-home a:hover{text-decoration:underline}@media print{#wp-home{display:none}}</style><a href="https://watchpointresearch.com/">← Watchpoint Research</a></div>
         <div id="staticrypt_loading" class="staticrypt-spinner-container">
             <div class="staticrypt-spinner"></div>
         </div>
@@ -625,7 +626,11 @@ function init(staticryptConfig, templateConfig) {
         if (!result.success) {
             return false;
         }
-        const plainHTML = result.decoded;
+        let plainHTML = result.decoded;
+        // way back to the Watchpoint Research front page; skipped if the page already has one
+        if (!plainHTML.includes('id="wp-home"')) {
+            plainHTML = plainHTML.replace(/<body[^>]*>/i, (m) => m + '<div id="wp-home"><style>#wp-home{background:#111215;margin:0;padding:0;text-align:left;position:relative;z-index:1}#wp-home a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;font:600 15px/1 Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none}#wp-home a:hover{text-decoration:underline}@media print{#wp-home{display:none}}</style><a href="https://watchpointresearch.com/">← Watchpoint Research</a></div>');
+        }
 
         // if the user configured a callback call it, otherwise just replace the whole HTML
         if (typeof replaceHtmlCallback === "function") {
