@@ -171,7 +171,24 @@
                     font-size: 16px;
                 }
             }
+            /* Watchpoint look, matches the front page. Appearance only. */
+            .staticrypt-content { background: #111215 url(/img/map.jpg) 60% 40% / cover; font-family: Archivo, Helvetica, Arial, sans-serif; color: #fff; display: grid; place-items: center; margin: 0; }
+            .staticrypt-page { width: min(400px, 100% - 40px); padding: 0; }
+            .staticrypt-form { max-width: none; margin: 0; padding: 36px; text-align: left; background: #2b2c30; border-top: 4px solid #b3202c; }
+            .staticrypt-instructions { margin: 0 0 24px; }
+            .staticrypt-title { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -.015em; }
+            .staticrypt-hr { display: none; }
+            .staticrypt-password-container { background: #fff; color: #1b1c20; border-radius: 3px; }
+            .staticrypt-form input[type="password"], .staticrypt-form input[type="text"] { font-size: 17px; font-family: inherit; padding-right: 48px; color: #1b1c20; }
+            .staticrypt-password-container:focus-within { outline: 3px solid #ff5a66; outline-offset: 2px; }
+            .staticrypt-form .staticrypt-decrypt-button, .staticrypt-form .staticrypt-decrypt-button:hover, .staticrypt-form .staticrypt-decrypt-button:active, .staticrypt-form .staticrypt-decrypt-button:focus { background: #b3202c; border-radius: 3px; text-transform: none; font: 600 17px Archivo, Helvetica, Arial, sans-serif; min-height: 50px; }
+            .staticrypt-form .staticrypt-decrypt-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+            .staticrypt-remember { font-size: 16px; }
+            .wp-help { margin: 22px 0 0; font-size: 15px; line-height: 1.5; color: #d3d6dc; }
+            .wp-help a { color: #fff; text-underline-offset: 4px; }
         </style>
+        <meta name="robots" content="noindex, nofollow" />
+        <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&display=swap" rel="stylesheet" />
     </head>
 
     <body class="staticrypt-body">
@@ -213,6 +230,7 @@
 
                         <input type="submit" class="staticrypt-decrypt-button" value="Open" />
                     </form>
+                    <p class="wp-help">No password? Write to <a href="mailto:info@watchpointresearch.com">info@watchpointresearch.com</a>, or <a href="/">go back to Watchpoint</a>.</p>
                 </div>
             </div>
         </div>
